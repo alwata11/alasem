@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="title.portfolio">الأعمال — فكرة</title>
+  <meta name="description" content="أعمال فكرة المختارة — مشاريع في العراق وبغداد" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script src="translations.js"></script>
+  <style>
+    /* ── Hero title scale override ── */
+    .page-hero-title {
+      font-size: clamp(1.45rem, 3vw, 2.8rem);
+      line-height: 1.0;
+      white-space: nowrap;
+    }
+
+    /* ── Hero character — cinematic background element ── */
+    .pf-hero-char {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      height: 100%;
+      width: 42%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    /* Cinematic atmospheric glow — emanates from behind the character */
+    .pf-hero-char::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        ellipse 80% 70% at 48% 58%,
+        rgba(18, 60, 230, 0.12) 0%,
+        rgba(10, 30, 120, 0.06) 40%,
+        transparent 72%
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+    /* Edge fades — right blends into page bg, top/bottom bleed */
+    .pf-hero-char::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to left,   var(--bg) 0%, transparent 32%),
+        linear-gradient(to bottom, var(--bg) 0%, transparent 18%),
+        linear-gradient(to top,    var(--bg) 0%, transparent 18%);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .pf-hero-char-glow {
+      display: none;
+    }
+    .pf-hero-char-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: left bottom;
+      position: relative;
+      z-index: 1;
+      opacity: 0.28;
+      left: 300px;
+    }
+    /* Text column — clears the left 44% used by the character */
+    .pf-hero-container {
+      padding-inline-end: 44%;
+    }
+    @media (max-width: 900px) {
+      .pf-hero-char       { width: 36%; }
+      .pf-hero-container  { padding-inline-end: 38%; }
+    }
+    @media (max-width: 640px) {
+      .pf-hero-char       { width: 60%; opacity: 0.98; }
+      .pf-hero-container  { padding-inline-end: 0; }
+    }
+
+    /* ── Mobile: hero becomes centered cinematic background ── */
+    @media (max-width: 768px) {
+      /* Section */
+      .pf-hero-section { padding-top: 150px !important; padding-bottom: 40px !important; min-height: auto !important; }
+
+      /* Stretch wrapper to cover full hero */
+      .pf-hero-char {
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+      }
+      /* Suppress desktop edge fades — replaced by scrim */
+      .pf-hero-char::before,
+      .pf-hero-char::after { background: none; }
+
+      /* Center image as cinematic background */
+      .pf-hero-char-img {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 90%;
+        max-width: 420px;
+        height: auto;
+        transform: translate(-50%, -50%);
+        object-fit: contain;
+        object-position: center center;
+        opacity: 0.22;
+        filter: brightness(0.55) contrast(1.05);
+        z-index: 0;
+      }
+
+      /* Dark scrim: above image, below content */
+      .pf-hero-section::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: rgba(6, 13, 26, 0.58);
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      /* Remove text column offset */
+      .pf-hero-container {
+        padding-inline-end: 0;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      /* Title */
+      .page-hero-title {
+        font-size: clamp(2rem, 8vw, 3.2rem) !important;
+        line-height: 1.05 !important;
+        white-space: normal !important;
+        max-width: 92%;
+        margin-inline: auto;
+      }
+
+      /* Description */
+      .page-hero-text {
+        font-size: 1rem;
+        line-height: 1.9;
+        max-width: 88%;
+        margin-inline: auto;
+      }
+
+      .page-hero-label { margin-inline: auto; }
+    }
+
+    /* ── Portfolio folder grid ── */
+    .portfolio-works-section {
+      position: relative;
+      overflow: hidden;
+      padding-top: 80px;
+    }
+    .portfolio-works-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 80% 10%, rgba(1, 251, 30, 0), transparent 32%),
+        radial-gradient(circle at 15% 85%, rgba(255, 255, 255, 0), transparent 34%);
+      opacity: 0.9;
+    }
+    .portfolio-works-section .container {
+      position: relative;
+      z-index: 1;
+    }
+    .portfolio-folder-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 72px 44px;
+    }
+    @media (max-width: 980px) {
+      .portfolio-folder-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 62px 36px;
+      }
+    }
+    @media (max-width: 640px) {
+      .portfolio-folder-grid {
+        grid-template-columns: 1fr;
+        gap: 52px;
+      }
+    }
+
+    /* ── Folder card ── */
+    .folder-card {
+      position: relative;
+      min-height: 330px;
+      cursor: pointer;
+      perspective: 1000px;
+    }
+    .folder-shape {
+      position: relative;
+      height: 100%;
+      min-height: 330px;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .folder-back {
+      position: absolute;
+      inset: 18px 12px 0;
+      border-radius: 28px 0 28px 28px;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,0.055), rgba(255,255,255,0.018)),
+        rgba(255,255,255,0.025);
+      border: 1px solid rgba(255,255,255,0.075);
+      box-shadow:
+        0 22px 55px rgba(0,0,0,0.32),
+        inset 0 1px 0 rgba(255,255,255,0.06);
+      transform: translateY(12px) scale(0.96);
+      opacity: 0.75;
+    }
+    .folder-front-group {
+      position: absolute;
+      inset: 0;
+      transition:
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.35s ease;
+    }
+    .folder-tab {
+      width: 45%;
+      height: 44px;
+      margin-left: auto;
+      border-radius: 20px 20px 0 0;
+      background:
+        linear-gradient(135deg, rgba(1,251,29,0.16), rgba(255,255,255,0.045)),
+        rgba(255,255,255,0.035);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 18px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.07);
+    }
+    .folder-tab-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #01fb1d;
+      box-shadow: 0 0 16px rgba(1,251,29,0.5);
+      flex-shrink: 0;
+    }
+    .folder-tab-text {
+      height: 5px;
+      width: 52px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+    }
+    .folder-body {
+      position: relative;
+      min-height: 292px;
+      border-radius: 28px 0 28px 28px;
+      overflow: hidden;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,0.065), rgba(255,255,255,0.022)),
+        rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow:
+        0 28px 65px rgba(0,0,0,0.38),
+        inset 0 1px 0 rgba(255,255,255,0.08),
+        inset 0 0 0 1px rgba(1,251,29,0.035);
+    }
+    .folder-preview {
+      position: absolute;
+      inset: 0;
+      /* Clear the bottom ~75px for the folder-info overlay */
+      padding: 24px 20px 82px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .folder-preview-img {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+    }
+    .folder-preview-img img {
+      /*
+        max-width: 50% of the available preview width
+        max-height: 90px cap for very tall logos
+        width/height auto so both dimensions scale proportionally
+        object-fit: contain guarantees no cropping regardless of aspect ratio
+      */
+      width: auto;
+      height: auto;
+      max-width: 90%;
+      max-height: 400px;
+      object-fit: contain;
+      object-position: center;
+      opacity: 0.9;
+      filter: brightness(1.06) drop-shadow(0 2px 14px rgba(0,0,0,0.55));
+      transition:
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.4s ease;
+      display: block;
+      flex-shrink: 0;
+    }
+    .folder-preview-vignette {
+      position: absolute;
+      inset: 0;
+      /* Lighter gradient — logo is now smaller and not full-bleed */
+      background:
+        linear-gradient(to top, rgba(0,4,14,0.55) 0%, rgba(0,4,14,0.15) 30%, transparent 60%),
+        radial-gradient(ellipse at 50% 0%, rgba(0,0,0,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .folder-info {
+      position: absolute;
+      z-index: 2;
+      inset-inline: 26px;
+      bottom: 26px;
+    }
+    .folder-cat {
+      display: inline-flex;
+      align-items: center;
+      margin-bottom: 10px;
+      color: #01fb1d;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.85;
+      font-family: 'Noor', sans-serif;
+    }
+    .folder-title {
+      margin: 0;
+      color: #f8fbff;
+      font-family: 'Noor', sans-serif !important;
+      font-size: clamp(1.05rem, 1.6vw, 1.4rem);
+      font-weight: 800;
+      line-height: 1.45;
+      letter-spacing: -0.02em;
+      text-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    }
+
+    /* Hover */
+    .folder-card:hover .folder-shape {
+      transform: translateY(-10px);
+    }
+    .folder-card:hover .folder-front-group {
+      transform: translateY(-8px) rotateX(2deg);
+      filter: drop-shadow(0 24px 55px rgba(0,0,0,0.36));
+    }
+    .folder-card:hover .folder-body {
+      border-color: rgba(1,251,29,0.2);
+      box-shadow:
+        0 34px 80px rgba(0,0,0,0.46),
+        0 0 0 1px rgba(1,251,29,0.07),
+        inset 0 1px 0 rgba(255,255,255,0.1);
+    }
+    .folder-card:hover .folder-preview-img img {
+      transform: scale(1.07);
+      opacity: 1;
+      filter: brightness(1.1) drop-shadow(0 4px 18px rgba(1,251,29,0.18));
+    }
+    .folder-card:hover .folder-tab {
+      border-color: rgba(1,251,29,0.18);
+      background:
+        linear-gradient(135deg, rgba(1,251,29,0.2), rgba(255,255,255,0.055)),
+        rgba(255,255,255,0.045);
+    }
+
+    /* Mobile */
+    @media (max-width: 640px) {
+      .folder-card,
+      .folder-shape { min-height: 300px; }
+      .folder-body  { min-height: 265px; }
+      .folder-tab   { width: 58%; }
+      .folder-info  { inset-inline: 20px; bottom: 22px; }
+    }
+
+    /* Modal overlay ── */
+    .pf-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 6, 18, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+    .pf-modal-overlay.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* ── Modal panel ── */
+    .pf-modal {
+      background: rgba(5, 8, 20, 0.97);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 24px;
+      box-shadow:
+        0 40px 100px rgba(0,0,0,0.7),
+        0 0 0 1px rgba(1,251,29,0.04),
+        inset 0 1px 0 rgba(255,255,255,0.06),
+        inset 0 0 80px rgba(1,251,29,0.02);
+      max-width: 640px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(1,251,29,0.25) transparent;
+      padding: 44px 40px 48px;
+      position: relative;
+      transform: translateY(24px) scale(0.97);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      font-family: 'Noor', sans-serif !important;
+    }
+    .pf-modal::-webkit-scrollbar { width: 4px; }
+    .pf-modal::-webkit-scrollbar-track { background: transparent; }
+    .pf-modal::-webkit-scrollbar-thumb {
+      background: rgba(1,251,29,0.25);
+      border-radius: 4px;
+    }
+    .pf-modal-overlay.is-open .pf-modal {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Close button — physical left (RTL: end side) */
+    .pf-modal-close {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--text-2);
+      font-size: 1rem;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.25s, border-color 0.25s, color 0.25s;
+    }
+    .pf-modal-close:hover {
+      background: rgba(1,251,29,0.1);
+      border-color: rgba(1,251,29,0.3);
+      color: var(--lime);
+    }
+
+    /* Modal content */
+    .pf-modal-eyebrow {
+      display: block;
+      font-family: 'Noor', sans-serif !important;
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--lime);
+      opacity: 0.85;
+      margin-bottom: 14px;
+    }
+    .pf-modal-title {
+      font-family: 'Noor', sans-serif !important;
+      font-size: clamp(1.3rem, 3vw, 1.8rem);
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.35;
+      margin: 0 0 18px;
+      letter-spacing: -0.02em;
+    }
+    .pf-modal-desc {
+      font-family: 'Noor', sans-serif !important;
+      color: var(--text-2);
+      font-size: .95rem;
+      line-height: 1.85;
+      margin: 0 0 32px;
+    }
+    .pf-modal-divider {
+      height: 1px;
+      background: rgba(255,255,255,0.06);
+      margin-bottom: 28px;
+    }
+    .pf-modal-section-title {
+      display: block;
+      font-family: 'Noor', sans-serif !important;
+      font-size: .7rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--text-2);
+      opacity: 0.65;
+      margin-bottom: 18px;
+    }
+    .pf-modal-deliverables {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .pf-modal-deliverables li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-family: 'Noor', sans-serif !important;
+      font-size: .9rem;
+      color: var(--text-2);
+      line-height: 1.65;
+    }
+    .pf-modal-deliverables li::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      min-width: 6px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 8px rgba(1,251,29,0.45);
+      margin-top: 7px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 480px) {
+      .pf-modal { padding: 36px 22px 40px; }
+    }
+  </style>
+  <link rel="icon" type="image/png" href="img/PNG-GREEN-(2).png">
+  <link rel="shortcut icon" href="img/PNG-GREEN-(2).png">
+  <link rel="apple-touch-icon" href="img/PNG-GREEN-(2).png">
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo-wrap">
+        <img src="img/PNG-GREEN-(2).png" alt="فكرة" />
+      </div>
+      <span class="loader-text">FEKRA</span>
+      <div class="loader-bar"><div class="loader-progress" id="loaderProgress"></div></div>
+    </div>
+  </div>
+
+  <div class="noise"></div>
+
+  <header class="header" id="header">
+    <nav class="nav container">
+      <a href="index.html" class="nav-logo">
+        <img src="img/logo.png" alt="Fekra Logo" class="site-logo">
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link" data-i18n="nav.home">الرئيسية</a></li>
+        <li><a href="about.html" class="nav-link" data-i18n="nav.about">من نحن</a></li>
+        <li><a href="services.html" class="nav-link" data-i18n="nav.services">خدماتنا</a></li>
+        <li><a href="portfolio.html" class="nav-link" data-i18n="nav.portfolio">الأعمال</a></li>
+        <li><a href="contact.html" class="nav-link" data-i18n="nav.contact">تواصل</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="lang-toggle" id="langToggle" aria-label="Switch language">
+          <span class="lt-ar lt-active">AR</span>
+          <span class="lt-sep">|</span>
+          <span class="lt-en">EN</span>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="القائمة" data-i18n-aria="nav.menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="pf-hero-section" style="padding:160px 0 80px;position:relative;overflow:hidden;">
+    <div style="position:absolute;inset:0;pointer-events:none;">
+      <div class="hero-glow glow-1" style="opacity:.5;"></div>
+      <div class="grid-lines"></div>
+    </div>
+    <div class="pf-hero-char" aria-hidden="true">
+      <div class="pf-hero-char-glow"></div>
+      <img
+        src="img/car-pro.png"
+        alt=""
+        class="pf-hero-char-img"
+        loading="eager"
+        draggable="false"
+      />
+    </div>
+
+    <div class="container pf-hero-container" style="position:relative;z-index:2;">
+      <span class="page-hero-label reveal" data-i18n="pf.label">الأعمال</span>
+      <h1 class="page-hero-title reveal reveal-delay-1" data-i18n="pf.hero_title">
+        أعمال مختارة
+      </h1>
+      <p class="page-hero-text reveal reveal-delay-2" data-i18n-html="pf.hero_text">
+        شغلنا يتكلم عنا.<br/>
+        وإذا لكيت نفسك تفهمه… فأنت جمهورنا.
+      </p>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO GRID -->
+  <section class="section portfolio-works-section">
+    <div class="container">
+      <div class="portfolio-folder-grid">
+
+        <!-- 1 — منصة عقاري -->
+        <article
+          class="folder-card reveal reveal-delay-1"
+          aria-label="منصة عقاري"
+          data-project="aqari"
+          role="button"
+          tabindex="0"
+        >
+          <div class="folder-shape">
+            <div class="folder-back" aria-hidden="true"></div>
+            <div class="folder-front-group">
+              <div class="folder-tab" aria-hidden="true">
+                <span class="folder-tab-dot"></span>
+                <span class="folder-tab-text"></span>
+              </div>
+              <div class="folder-body">
+                <div class="folder-preview">
+                  <div class="folder-preview-img">
+                    <img src="img/1.png" alt="منصة عقاري" loading="lazy"/>
+                  </div>
+                  <div class="folder-preview-vignette" aria-hidden="true"></div>
+                </div>
+                <div class="folder-info">
+                  <span class="folder-cat" data-i18n="pf.project">المشروع</span>
+                  <h3 class="folder-title" data-i18n="pf.p1">منصة عقاري</h3>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2 — مركز الرحمن -->
+        <article
+          class="folder-card reveal reveal-delay-2"
+          aria-label="مركز الرحمن للتدريب والتطوير المهني"
+
+          data-project="alrahman"
+          role="button"
+          tabindex="0"
+        >
+          <div class="folder-shape">
+            <div class="folder-back" aria-hidden="true"></div>
+            <div class="folder-front-group">
+              <div class="folder-tab" aria-hidden="true">
+                <span class="folder-tab-dot"></span>
+                <span class="folder-tab-text"></span>
+              </div>
+              <div class="folder-body">
+                <div class="folder-preview">
+                  <div class="folder-preview-img">
+                    <img src="img/alrahman.png" alt="مركز الرحمن للتدريب والتطوير المهني" loading="lazy" />
+                  </div>
+                  <div class="folder-preview-vignette" aria-hidden="true"></div>
+                </div>
+                <div class="folder-info">
+                  <span class="folder-cat">المشروع</span>
+                  <h3 class="folder-title" data-i18n="pf.p2">مركز الرحمن للتدريب والتطوير المهني</h3>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3 — مجموعة الوطنية القابضة -->
+        <article
+          class="folder-card reveal reveal-delay-3"
+          aria-label="مجموعة الوطنية القابضة"
+          data-project="wataniya"
+          role="button"
+          tabindex="0"
+        >
+          <div class="folder-shape">
+            <div class="folder-back" aria-hidden="true"></div>
+            <div class="folder-front-group">
+              <div class="folder-tab" aria-hidden="true">
+                <span class="folder-tab-dot"></span>
+                <span class="folder-tab-text"></span>
+              </div>
+              <div class="folder-body">
+                <div class="folder-preview">
+                  <div class="folder-preview-img">
+                    <img src="img/3.png" alt="مجموعة الوطنية القابضة" loading="lazy" />
+                  </div>
+                  <div class="folder-preview-vignette" aria-hidden="true"></div>
+                </div>
+                <div class="folder-info">
+                  <span class="folder-cat">المشروع</span>
+                  <h3 class="folder-title" data-i18n="pf.p3">مجموعة الوطنية القابضة</h3>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4 — الشركة الوطنية لتكنولوجيا المعلومات -->
+        <article
+          class="folder-card reveal reveal-delay-1"
+          aria-label="الشركة الوطنية لتكنولوجيا المعلومات"
+          data-project="nit"
+          role="button"
+          tabindex="0"
+        >
+          <div class="folder-shape">
+            <div class="folder-back" aria-hidden="true"></div>
+            <div class="folder-front-group">
+              <div class="folder-tab" aria-hidden="true">
+                <span class="folder-tab-dot"></span>
+                <span class="folder-tab-text"></span>
+              </div>
+              <div class="folder-body">
+                <div class="folder-preview">
+                  <div class="folder-preview-img">
+                    <img src="img/4.png" alt="الشركة الوطنية لتكنولوجيا المعلومات" loading="lazy" />
+                  </div>
+                  <div class="folder-preview-vignette" aria-hidden="true"></div>
+                </div>
+                <div class="folder-info">
+                  <span class="folder-cat">المشروع</span>
+                  <h3 class="folder-title" data-i18n="pf.p4">الشركة الوطنية لتكنولوجيا المعلومات</h3>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5 — معهد المعرفة الأهلي -->
+        <article
+          class="folder-card reveal reveal-delay-2"
+          aria-label="معهد المعرفة الأهلي للدراسات العليا"
+          data-project="maarifa"
+          role="button"
+          tabindex="0"
+        >
+          <div class="folder-shape">
+            <div class="folder-back" aria-hidden="true"></div>
+            <div class="folder-front-group">
+              <div class="folder-tab" aria-hidden="true">
+                <span class="folder-tab-dot"></span>
+                <span class="folder-tab-text"></span>
+              </div>
+              <div class="folder-body">
+                <div class="folder-preview">
+                  <div class="folder-preview-img">
+                    <img src="img/6.png" alt="معهد المعرفة الأهلي للدراسات العليا" loading="lazy" />
+                  </div>
+                  <div class="folder-preview-vignette" aria-hidden="true"></div>
+                </div>
+                <div class="folder-info">
+                  <span class="folder-cat">المشروع</span>
+                  <h3 class="folder-title" data-i18n="pf.p5">معهد المعرفة الأهلي للدراسات العليا</h3>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6 — جامعة الشعب -->
+        <article
+          class="folder-card reveal reveal-delay-3"
+          aria-label="جامعة الشعب"
+          data-project="shaab"
+          role="button"
+          tabindex="0"
+        >
+          <div class="folder-shape">
+            <div class="folder-back" aria-hidden="true"></div>
+            <div class="folder-front-group">
+              <div class="folder-tab" aria-hidden="true">
+                <span class="folder-tab-dot"></span>
+                <span class="folder-tab-text"></span>
+              </div>
+              <div class="folder-body">
+                <div class="folder-preview">
+                  <div class="folder-preview-img">
+                    <img src="img/8.png" alt="جامعة الشعب" loading="lazy" />
+                  </div>
+                  <div class="folder-preview-vignette" aria-hidden="true"></div>
+                </div>
+                <div class="folder-info">
+                  <span class="folder-cat">المشروع</span>
+                  <h3 class="folder-title" data-i18n="pf.p6">جامعة الشعب</h3>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7 — صندوق الرحمن -->
+        <article
+          class="folder-card reveal reveal-delay-1"
+          aria-label="صندوق الرحمن"
+          data-project="sandooq"
+          role="button"
+          tabindex="0"
+        >
+          <div class="folder-shape">
+            <div class="folder-back" aria-hidden="true"></div>
+            <div class="folder-front-group">
+              <div class="folder-tab" aria-hidden="true">
+                <span class="folder-tab-dot"></span>
+                <span class="folder-tab-text"></span>
+              </div>
+              <div class="folder-body">
+                <div class="folder-preview">
+                  <div class="folder-preview-img">
+                    <img src="img/9.png" alt="صندوق الرحمن" loading="lazy" />
+                  </div>
+                  <div class="folder-preview-vignette" aria-hidden="true"></div>
+                </div>
+                <div class="folder-info">
+                  <span class="folder-cat">المشروع</span>
+                  <h3 class="folder-title" data-i18n="pf.p7">صندوق الرحمن</h3>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 8 — شركة التعاون للإنشائية -->
+        <article
+          class="folder-card reveal reveal-delay-2"
+          aria-label="شركة التعاون للإنشائية"
+          data-project="taawon"
+          role="button"
+          tabindex="0"
+        >
+          <div class="folder-shape">
+            <div class="folder-back" aria-hidden="true"></div>
+            <div class="folder-front-group">
+              <div class="folder-tab" aria-hidden="true">
+                <span class="folder-tab-dot"></span>
+                <span class="folder-tab-text"></span>
+              </div>
+              <div class="folder-body">
+                <div class="folder-preview">
+                  <div class="folder-preview-img">
+                    <img src="img/10.png" alt="شركة التعاون للإنشائية" loading="lazy" />
+                  </div>
+                  <div class="folder-preview-vignette" aria-hidden="true"></div>
+                </div>
+                <div class="folder-info">
+                  <span class="folder-cat">المشروع</span>
+                  <h3 class="folder-title" data-i18n="pf.p8">شركة التعاون للإنشائية</h3>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 9 — مصرف الجنوب الإسلامي -->
+        <article
+          class="folder-card reveal reveal-delay-3"
+          aria-label="مصرف الجنوب الإسلامي"
+          data-project="janoob"
+          role="button"
+          tabindex="0"
+        >
+          <div class="folder-shape">
+            <div class="folder-back" aria-hidden="true"></div>
+            <div class="folder-front-group">
+              <div class="folder-tab" aria-hidden="true">
+                <span class="folder-tab-dot"></span>
+                <span class="folder-tab-text"></span>
+              </div>
+              <div class="folder-body">
+                <div class="folder-preview">
+                  <div class="folder-preview-img">
+                    <img src="img/11.png" alt="مصرف الجنوب الإسلامي" loading="lazy" />
+                  </div>
+                  <div class="folder-preview-vignette" aria-hidden="true"></div>
+                </div>
+                <div class="folder-info">
+                  <span class="folder-cat">المشروع</span>
+                  <h3 class="folder-title" data-i18n="pf.p9">مصرف الجنوب الإسلامي</h3>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL -->
+  <div
+    class="pf-modal-overlay"
+    id="pfModalOverlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="pfModalTitle"
+  >
+    <div class="pf-modal" id="pfModal">
+      <button class="pf-modal-close" id="pfModalClose" aria-label="إغلاق" data-i18n-aria="pf.modal_close">✕</button>
+      <span class="pf-modal-eyebrow" data-i18n="pf.modal_eye">المشروع</span>
+      <h2 class="pf-modal-title" id="pfModalTitle"></h2>
+      <p class="pf-modal-desc" id="pfModalDesc"></p>
+      <div class="pf-modal-divider"></div>
+      <span class="pf-modal-section-title" data-i18n="pf.modal_del">ما تم تسليمه</span>
+      <ul class="pf-modal-deliverables" id="pfModalDeliverables"></ul>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <section class="section final-cta">
+    <div class="container">
+      <div class="final-cta-line"></div>
+      <h2 class="final-cta-title reveal" data-i18n-html="pf.cta_title">
+        شغلك يستحق هذا المستوى؟<br/>
+        <span class="gradient-text">دعنا نثبت ذلك.</span>
+      </h2>
+      <p class="final-cta-sub reveal reveal-delay-1" data-i18n="pf.cta_sub">ابدأ مشروعك معنا اليوم</p>
+      <div class="reveal reveal-delay-2">
+        <a href="contact.html" class="btn btn-primary btn-lg" data-i18n="pf.cta_btn">ابدأ مشروعك</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo">
+            <img src="img/logo.png" alt="Fekra Logo" class="site-logo">
+          </a>
+          <p data-i18n="footer.tagline">وكالة إبداعية رقمية متخصصة في بناء التجارب الرقمية المتميزة.</p>
+          <p class="footer-address">
+            <span data-i18n="footer.address">بغداد — القادسية — مجاور مستشفى اليرموك</span><br/>
+            <a href="mailto:info@thefekra.com" style="color:var(--text-3);text-decoration:none;">info@thefekra.com</a><br/>
+            <a href="tel:+9647837006070" style="color:var(--text-3);text-decoration:none;">+964-783-700-6070</a>
+          </p>
+          <div class="footer-social">
+            <a href="#" class="footer-social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="footer-social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="footer-social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="footer-social-link" aria-label="Behance"><i class="fab fa-behance"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.nav_h">التنقل</h4>
+          <ul>
+            <li><a href="index.html" data-i18n="nav.home">الرئيسية</a></li>
+            <li><a href="about.html" data-i18n="nav.about">من نحن</a></li>
+            <li><a href="services.html" data-i18n="nav.services">خدماتنا</a></li>
+            <li><a href="portfolio.html" data-i18n="nav.portfolio">الأعمال</a></li>
+            <li><a href="contact.html" data-i18n="nav.contact">تواصل</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.svc_h">الخدمات</h4>
+          <ul>
+            <li><a href="services.html" data-i18n="footer.svc_1">هوية بصرية</a></li>
+            <li><a href="services.html" data-i18n="footer.svc_2">محتوى إبداعي</a></li>
+            <li><a href="services.html" data-i18n="footer.svc_3">تجربة رقمية</a></li>
+            <li><a href="services.html" data-i18n="footer.svc_4">إنتاج فيديو</a></li>
+            <li><a href="services.html" data-i18n="footer.svc_5">استراتيجية علامة</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p data-i18n="footer.copy">© 2025 فكرة. جميع الحقوق محفوظة.</p>
+        <p>Baghdad — Iraq</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script>
+    (function () {
+      /* ── Project data ── */
+      var projects = {
+        aqari: {
+          title: 'منصة عقاري',
+          desc: 'تجربة رقمية وهوية اتصالية لمنصة عقارية تهدف إلى جعل رحلة العقار أوضح وأكثر ثقة.',
+          deliverables: [
+            'بناء اتجاه بصري واضح للمنصة',
+            'تصميم مواد تعريفية وتسويقية',
+            'صياغة رسائل محتوى موجهة للجمهور',
+            'تطوير أسلوب عرض رقمي متماسك',
+            'تعزيز الثقة البصرية حول الخدمة'
+          ]
+        },
+        alrahman: {
+          title: 'مركز الرحمن للتدريب والتطوير المهني',
+          desc: 'مشروع تدريبي يحتاج حضور بصري واضح ورسائل مباشرة تعكس الثقة والتطوير.',
+          deliverables: [
+            'تصميم هوية تواصلية للمركز',
+            'إعداد مواد تعريفية للدورات',
+            'صناعة محتوى بصري للسوشيال ميديا',
+            'تنظيم الرسائل التسويقية',
+            'إبراز الطابع المهني للمركز'
+          ]
+        },
+        wataniya: {
+          title: 'مجموعة الوطنية القابضة',
+          desc: 'عمل مؤسسي يعكس حجم المجموعة وتنوع قطاعاتها بأسلوب رصين وواضح.',
+          deliverables: [
+            'بناء لغة بصرية مؤسسية',
+            'تصميم مواد تعريفية للشركة',
+            'ترتيب المحتوى المؤسسي',
+            'إبراز قطاعات المجموعة',
+            'إنتاج عرض بصري متماسك'
+          ]
+        },
+        nit: {
+          title: 'الشركة الوطنية لتكنولوجيا المعلومات',
+          desc: 'حضور رقمي وتقني يعرض خدمات الشركة بطريقة واضحة وحديثة.',
+          deliverables: [
+            'تصميم واجهات رقمية',
+            'تنظيم المحتوى التقني',
+            'بناء أسلوب بصري حديث',
+            'إبراز الخدمات بطريقة مبسطة'
+          ]
+        },
+        maarifa: {
+          title: 'معهد المعرفة الأهلي للدراسات العليا',
+          desc: 'مشروع أكاديمي يحتاج لغة رسمية واضحة وتصميم يعكس الثقة والتنظيم.',
+          deliverables: [
+            'تصميم مواد قبول وتعريف',
+            'ترتيب المحتوى الأكاديمي',
+            'إبراز شروط ومعلومات التقديم',
+            'بناء شكل بصري رسمي وواضح'
+          ]
+        },
+        shaab: {
+          title: 'جامعة الشعب',
+          desc: 'محتوى بصري وتعريفي يدعم حضور الجامعة ويقدم رسائلها للجمهور بشكل مباشر.',
+          deliverables: [
+            'تصميم حملات قبول',
+            'إعداد منشورات تعريفية',
+            'صياغة رسائل إعلانية',
+            'تنظيم الهوية البصرية للمحتوى',
+            'إبراز البيئة الأكاديمية'
+          ]
+        },
+        sandooq: {
+          title: 'صندوق الرحمن',
+          desc: 'مشروع اجتماعي يحتاج خطاب بصري إنساني واضح يعكس الثقة والأثر.',
+          deliverables: [
+            'بناء أسلوب بصري إنساني',
+            'تصميم مواد تعريفية',
+            'صياغة رسائل تواصل',
+            'إعداد محتوى للسوشيال ميديا',
+            'إبراز أثر المشروع'
+          ]
+        },
+        taawon: {
+          title: 'شركة التعاون للإنشائية',
+          desc: 'مشروع إنشائي وتجاري يحتاج عرض بصري قوي يعكس الجودة وتنوع المنتجات.',
+          deliverables: [
+            'تصميم محتوى تسويقي',
+            'إبراز الأقسام والمنتجات',
+            'صناعة منشورات عروض',
+            'بناء أسلوب بصري موحد',
+            'تحسين طريقة عرض الخدمات'
+          ]
+        },
+        janoob: {
+          title: 'مصرف الجنوب الإسلامي',
+          desc: 'مشروع مصرفي يحتاج هوية تواصلية موثوقة وواضحة تناسب طبيعة القطاع المالي.',
+          deliverables: [
+            'تصميم مواد تواصل مصرفية',
+            'تنظيم الرسائل التسويقية',
+            'إبراز الثقة والوضوح'
+          ]
+        }
+      };
+
+      /* ── DOM refs ── */
+      var overlay        = document.getElementById('pfModalOverlay');
+      var modal          = document.getElementById('pfModal');
+      var closeBtn       = document.getElementById('pfModalClose');
+      var titleEl        = document.getElementById('pfModalTitle');
+      var descEl         = document.getElementById('pfModalDesc');
+      var deliverablesEl = document.getElementById('pfModalDeliverables');
+
+      /* ── Open modal ── */
+      function openModal(key) {
+        var lang = document.documentElement.getAttribute('lang');
+        var data = (lang === 'en' && window.PF_PROJECTS_EN && window.PF_PROJECTS_EN[key])
+          ? window.PF_PROJECTS_EN[key] : projects[key];
+        if (!data) return;
+
+        titleEl.textContent = data.title;
+        descEl.textContent  = data.desc;
+
+        deliverablesEl.innerHTML = '';
+        data.deliverables.forEach(function (item) {
+          var li = document.createElement('li');
+          li.textContent = item;
+          deliverablesEl.appendChild(li);
+        });
+
+        overlay.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+
+        /* Focus close button after transition */
+        setTimeout(function () { closeBtn.focus(); }, 420);
+      }
+
+      /* ── Close modal ── */
+      function closeModal() {
+        overlay.classList.remove('is-open');
+        document.body.style.overflow = '';
+      }
+
+      /* ── Card click/keyboard ── */
+      document.querySelectorAll('.folder-card[data-project]').forEach(function (card) {
+        card.addEventListener('click', function () {
+          openModal(this.dataset.project);
+        });
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openModal(this.dataset.project);
+          }
+        });
+      });
+
+      /* ── Close interactions ── */
+      closeBtn.addEventListener('click', closeModal);
+
+      overlay.addEventListener('click', function (e) {
+        if (e.target === overlay) closeModal();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && overlay.classList.contains('is-open')) closeModal();
+      });
+    })();
+  </script>
+</body>
+</html>
